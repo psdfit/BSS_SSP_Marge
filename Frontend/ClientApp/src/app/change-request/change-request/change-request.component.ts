@@ -660,7 +660,8 @@ export class ChangeRequestDialogComponent implements OnInit {
   }
 
   GetDurationType(duration: number): boolean {
-    return duration % Math.round(duration) == 0 ? false : true;
+    //return duration % Math.round(duration) == 0 ? false : true;
+    return !Number.isInteger(duration);
   }
 
   GetEndDate(isFloat: boolean, date: Date, duration: any): Date {
@@ -678,7 +679,8 @@ export class ChangeRequestDialogComponent implements OnInit {
     let duration = parseFloat(this.changerequestClassDatesform.controls.Duration.value);
 
     let isFloat: boolean = this.GetDurationType(duration);
-    let date: Date = new Date(this.changerequestClassDatesform.controls.StartDate.value._i.year, this.changerequestClassDatesform.controls.StartDate.value._i.month, this.changerequestClassDatesform.controls.StartDate.value._i.date);
+    //let date: Date = new Date(this.changerequestClassDatesform.controls.StartDate.value._i.year, this.changerequestClassDatesform.controls.StartDate.value._i.month, this.changerequestClassDatesform.controls.StartDate.value._i.date);
+    let date: Date = this.changerequestClassDatesform.controls.StartDate.value.toDate();
     let endDate: Date = this.GetEndDate(isFloat, date, duration);
     this.EndDate.setValue(endDate);
   }
