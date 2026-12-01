@@ -667,7 +667,8 @@ export class ChangeRequestDialogComponent implements OnInit {
     if (!isFloat)
       return new Date(date.getFullYear(), date.getMonth() + duration, date.getDate());
     else
-      return new Date(date.getFullYear(), date.getMonth(), date.getDate() + (duration * 30));
+      //return new Date(date.getFullYear(), date.getMonth(), date.getDate() + (duration * 30));
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + Math.round(duration * 30));
   }
 
   SetEndDate() {
